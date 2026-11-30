@@ -285,7 +285,10 @@ def item_meta(t: dict, show_status: bool = True) -> str:
         parts.append(esc(t["status"]))
     if t["items"]:
         n = len(t["items"])
-        parts.append(f"{n} GitHub işi" if n > 1 else "#" + esc(t["items"][0]["num"]))
+        nums_ = [f'#{esc(i["num"])}' for i in sorted(t["items"], key=lambda i: int(i["num"]) if i["num"].isdigit() else 0)]
+        parts.append(" ".join(nums_) if n <= 4 else f"{n} GitHub işi")
+    if t.get("part_of"):
+        parts.append(f"↳ {esc(t['part_of'])}")
     return f' <span class="kmeta">{" · ".join(parts)}</span>' if parts else ""
 
 
@@ -413,8 +416,35 @@ def build(a) -> None:
     a._later_how = later_how or "—"
     all_nos = set().union(*(t["nos"] for t in all_rows))
     match(plan + carry, items, overrides, all_nos)
+    # Tüm takımlar: bir talebe bağlanan GitHub işlerinin Xurrent no'ları farklıysa tek grupta
+    # toplanmaz. Talebin kendi numarasını (yoksa en kalabalık numarayı) taşıyan işler talepte kalır;
+    # farklı numaralı işler ayrı madde olur (GitHub başlığıyla, "↳ talep adı" notuyla). Ayrı maddeler
+    # yalnız son sprint slaytlarında gösterilir, çeyrek planı sayımına girmez.
     for t in plan + carry:
-        t["carry"] = t in carry
+        t["carry"] = any(t is c for c in carry)
+    split_entries = []
+    for t in plan + carry:
+        if t.get("manual"):
+            continue
+        groups = collections.OrderedDict()
+        for i in t["items"]:
+            key = min(i["xno"]) if i["xno"] else ""
+            groups.setdefault(key, []).append(i)
+        keyed = [k for k in groups if k]
+        if len(keyed) < 2:
+            continue
+        own = [k for k in keyed if k in t["nos"]]
+        main = max(own or keyed, key=lambda k: len(groups[k]))
+        t["items"] = groups[main] + groups.get("", [])
+        for k in keyed:
+            if k == main:
+                continue
+            first = groups[k][0]
+            split_entries.append(dict(
+                t, items=groups[k], how="ayrı Xurrent no", part_of=t["title"], nos={k}, no=k,
+                title=re.sub(r"^\s*\+*\s*\d{6,}\s*-\s*", "", first["title"]).strip(),
+                later=False))
+    for t in plan + carry + split_entries:
         talep_status(t)
 
     # takvim
@@ -495,7 +525,7 @@ def build(a) -> None:
             insights = json.load(fh)
 
     # son N sprint kapsamı
-    scope = [t for t in plan + carry if t["sprint"] in last]
+    scope = [t for t in plan + carry + split_entries if t["sprint"] in last]
     live = [t for t in scope if t["live"]]
     ready = [t for t in scope if t["ready"]]
     open_ = [t for t in scope if not t["done"]]

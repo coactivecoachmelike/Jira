@@ -306,6 +306,10 @@ takımlar; aynı `build_review.py` kullanılır, takıma göre yalnız sayfa/kol
   `--later-from-diff-only`; listelerdeki "Sonradan Gelen" kolonlarına güvenilmez.
 - "Son N sprint" GitHub export'unda işi olan en son sprintte biter (yeni başlamış, panoya henüz
   alınmamış sprint dahil edilmez).
+- Bir talebe bağlanan GitHub işlerinin **Xurrent no'ları farklıysa tek grupta toplanmaz**: talebin
+  kendi numarasını taşıyan işler talepte kalır, farklı numaralılar son sprint slaytlarında ayrı madde
+  olur (GitHub başlığı + "↳ talep adı"); çeyrek planı sayımına girmez. Elle eşleştirilenler hariç.
+- Talep maddesinde GitHub iş numaraları açıkça yazılır (#645 #825 …; 5+ iş varsa "N GitHub işi").
 - Girdiler kalıcı saklanır: talep listeleri `girdi/product-listesi/`, GitHub export'ları
   `girdi/github/<takım>_<yyyy-mm-dd>.tsv` (sunumu sonradan yeniden üretebilmek için).
 

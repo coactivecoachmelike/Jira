@@ -33,7 +33,7 @@
       "c": 26,
       "cd": 14,
       "k": 4,
-      "kd": 1
+      "kd": 2
     },
     {
       "label": "Q4/4 (şimdiki)",
@@ -258,9 +258,9 @@
     }
   ],
   "devreden_talep": 29,
-  "devreden_tamamlanan": 24,
+  "devreden_tamamlanan": 25,
   "devreden_son_sprintlerde": [
-    "Q4/3 BNext | Servis APP Tasarım Güncellemeleri (Test)",
+    "Q4/3 BNext | Servis APP Tasarım Güncellemeleri (Done)",
     "Q4/3 BNext - Toplu Araç Satışı - Dijital Plaftorm (Hold)",
     "Q4/3 BNext | Araba Al — Filtresiz sayfada model başlığı ile listelenen araçlar uyuşmuyor (Released)",
     "Q4/3 BNext APP | Servis Anasayfa — Check-up CMS ile yönetilebilen kart bloğu (APP) (Test)"
@@ -270,9 +270,9 @@
     "Q4/4"
   ],
   "son_sprint_isleri": 84,
-  "plan_disi_is": 34,
-  "plan_disi_pct": 40,
-  "plan_disi_efor_pct": 19,
+  "plan_disi_is": 35,
+  "plan_disi_pct": 42,
+  "plan_disi_efor_pct": 21,
   "plan_disi_kirilim": {
     "Listede karşılığı yok": [
       "#957 Bug: Lead Kaydı İptal Edildiğinde Araç ve Satın Alma Kayıtlarının İptal Olmaması",
@@ -280,6 +280,7 @@
       "#973 Araba Al Sayfası Default SEO Metin Alanının Eklenmesi",
       "#956 Satın Alma Kaydında Datada Aramayı case-insensitive Yapılması",
       "#931 SmartIQ Entegrasyon Düzenlemeleri",
+      "#518 83795481 FE - Bnext - Finansman Alanında Finans Kuruluşunu Kredi Miktarından Sonra Seçmek",
       "#844 Kişiselleştirme Projesi -Opsiyonlu Araçlar"
     ],
     "Bug düzeltmesi": [
@@ -315,9 +316,9 @@
       "#988 Web |Araç Alım Kriterleri adımının kaldırılması"
     ]
   },
-  "son_sprint_kapsami": 74,
+  "son_sprint_kapsami": 75,
   "canlida": 30,
-  "canliya_hazir": 6,
+  "canliya_hazir": 7,
   "devam_eden": 38,
   "devam_eden_statu": {
     "Sprint Planlama": 4,
