@@ -1569,12 +1569,15 @@ h1 span {{ color:var(--accent); font-weight:600; }}
 </div>
 <script>
 (() => {{
-  // Her listeyi slayta sığana kadar küçült (az madde varsa büyük kalır), sonra kolonları dengele
+  // Yazı boyutlarını sığdır. Web fontu (Plus Jakarta Sans) yedek fonttan geniş olduğundan
+  // font yüklenince tekrar çalışır; tarayıcı farklarına karşı bir adım pay bırakılır.
+  const fitAll = () => {{
   document.querySelectorAll('.list').forEach(list => {{
     let fs = parseFloat(getComputedStyle(list).getPropertyValue('--max')) || 22;
     const fits = () => list.scrollWidth <= list.clientWidth + 1 && list.scrollHeight <= list.clientHeight + 1;
     list.style.setProperty('--fs', fs + 'px');
     while (!fits() && fs > 11) {{ fs -= 0.5; list.style.setProperty('--fs', fs + 'px'); }}
+    fs = Math.max(11, fs - 1); list.style.setProperty('--fs', fs + 'px');
     list.style.columnFill = 'balance';
     if (!fits()) list.style.columnFill = 'auto';
     list.dataset.fitted = fs;
@@ -1585,6 +1588,7 @@ h1 span {{ color:var(--accent); font-weight:600; }}
     const over = () => [...b.querySelectorAll('.cards')].some(c => c.scrollHeight > c.clientHeight + 1 || c.scrollWidth > c.clientWidth + 1);
     b.style.setProperty('--kf', kf + 'px');
     while (over() && kf > 10) {{ kf -= 0.5; b.style.setProperty('--kf', kf + 'px'); }}
+    kf = Math.max(10, kf - 0.5); b.style.setProperty('--kf', kf + 'px');
     b.dataset.fitted = kf;
   }});
   document.querySelectorAll('.agrid').forEach(g => {{
@@ -1592,8 +1596,13 @@ h1 span {{ color:var(--accent); font-weight:600; }}
     const over = () => g.scrollHeight > g.clientHeight + 1 || g.scrollWidth > g.clientWidth + 1;
     g.style.setProperty('--af', af + 'px');
     while (over() && af > 11) {{ af -= 0.5; g.style.setProperty('--af', af + 'px'); }}
+    af = Math.max(11, af - 0.5); g.style.setProperty('--af', af + 'px');
   }});
   document.body.dataset.fitted = [...document.querySelectorAll('.list, .board')].map(l => l.dataset.fitted).join('/');
+  }};
+  fitAll();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+  addEventListener('load', fitAll);
   const scale = () => document.documentElement.style.setProperty('--s',
     Math.min(1, (innerWidth - 32) / 1920).toFixed(4));
   scale(); addEventListener('resize', scale);
