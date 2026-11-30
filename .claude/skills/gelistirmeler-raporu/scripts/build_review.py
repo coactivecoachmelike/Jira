@@ -426,22 +426,28 @@ def build(a) -> None:
     for t in plan + carry:
         if t.get("manual"):
             continue
-        groups = collections.OrderedDict()
+        # Talebin numarasını (Xurrent alanında ya da başlıkta) taşıyan işler talepte kalır;
+        # numarası olmayan işler de talepte kalır; başka numara taşıyanlar numaraya göre ayrılır.
+        keep, other = [], collections.OrderedDict()
         for i in t["items"]:
-            key = min(i["xno"]) if i["xno"] else ""
-            groups.setdefault(key, []).append(i)
-        keyed = [k for k in groups if k]
-        if len(keyed) < 2:
+            ids = i["xno"] | i["tnums"]
+            if not i["xno"] or (ids & t["nos"]):
+                keep.append(i)
+            else:
+                other.setdefault(min(i["xno"]), []).append(i)
+        if not other:
             continue
-        own = [k for k in keyed if k in t["nos"]]
-        main = max(own or keyed, key=lambda k: len(groups[k]))
-        t["items"] = groups[main] + groups.get("", [])
-        for k in keyed:
-            if k == main:
+        if not keep:  # talep başlıkla eşleşmiş, kendi numarası işlerde yok: en kalabalık grup kalır
+            main = max(other, key=lambda k: len(other[k]))
+            keep = other.pop(main)
+            if not other:
+                t["items"] = keep
                 continue
-            first = groups[k][0]
+        t["items"] = keep
+        for k, its in other.items():
+            first = its[0]
             split_entries.append(dict(
-                t, items=groups[k], how="ayrı Xurrent no", part_of=t["title"], nos={k}, no=k,
+                t, items=its, how="ayrı Xurrent no", part_of=t["title"], nos={k}, no=k,
                 title=re.sub(r"^\s*\+*\s*\d{6,}\s*-\s*", "", first["title"]).strip(),
                 later=False))
     for t in plan + carry + split_entries:
