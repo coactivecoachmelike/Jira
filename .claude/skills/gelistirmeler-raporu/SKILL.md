@@ -310,9 +310,9 @@ olanı). **Sonradan gelen:** listede "Sonradan Gelen" kolonu varsa o; yoksa / ek
 `--previous-plan <önceki liste.xlsx> --previous-label "12.11.2026 listesi"` verilirse önceki listede
 Q4'te olmayan (no ve başlık benzerliğiyle) ya da orada sonradan gelen işaretli talepler.
 
-Eşleşme: 4Me Talep No ↔ GitHub "Xurrent Talep No" veya başlıktaki numara → başlık benzerliği
+Eşleşme: talep listesindeki **Github Link** kolonu (issue URL / #numara; doğrudan, en güvenilir) → 4Me Talep No ↔ GitHub "Xurrent Talep No" veya başlıktaki numara → başlık benzerliği
 (numarasıyla başka talebe ait işler hariç) → kardeş işler (aynı başlığın BE/FE/App parçaları) →
-`--matches` (`{"<4Me no | talep başlığı>": ["#800", ...]}`, `[]` = eşleşme yok). **Claude taslağı
+`--matches` (`{"<4Me no | talep başlığı>": ["#800", ...]}`, `[]` = eşleşme yok; export'ta olmayan numaralar varsayımlar slaytında "Export'ta bulunamayan GitHub işleri" olarak listelenir). **Claude taslağı
 gözden geçirir**: son sprint kapsamındaki eşleşmeyen taleplere GitHub'da açıklama/başlıkça karşılık
 gelen işleri (ör. "360 derece video" → App/Web/BE işleri) elle bağlar, yanlış başlık eşleşmelerini
 kaldırır; numara çelişkilerini kullanıcıya söyler. Talep adları listedeki gibi kalır. GitHub sprint

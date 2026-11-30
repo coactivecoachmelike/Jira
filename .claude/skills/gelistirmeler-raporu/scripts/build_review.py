@@ -122,6 +122,9 @@ def load_plan(path: str, sheet: str, a) -> list[dict]:
             "state": clean(g(row, a.col_state)),
             "nos": nums(g(row, a.col_no)).union(*(nums(g(row, c)) for c in (a.col_no_extra or []))),
             "out_of_scope": a.col_scope in col and sk(g(row, a.col_scope)) in {"hayır", "hayir", "no"},
+            # Github Link kolonu: issue URL'leri ya da #numaralar (doğrudan eşleşme)
+            "gh_links": set(re.findall(r"/issues/(\d+)|#(\d+)", str(g(row, a.col_github) or "")))
+            if a.col_github in col else set(),
             "no": next(iter(sorted(nums(g(row, a.col_no)))), ""),
             "later": sk(g(row, a.col_later)) in {"evet", "yes", "x", "1"} if a.col_later in col else False,
             "type": clean(g(row, a.col_type)), "squad": clean(g(row, a.col_squad)),
@@ -190,8 +193,14 @@ def match(plan: list[dict], items: list[dict], overrides: dict, all_nos: set[str
     başlık benzerliği → elle eşleştirme (overrides: {"<4Me no | talep başlığı>": ["#800", ...]})."""
     by_num = {i["num"]: i for i in items}
     for t in plan:
-        hits = [i for i in items if t["nos"] & (i["xno"] | i["tnums"])]
-        how = "talep no" if hits else ""
+        links = {x for pair in t.get("gh_links", ()) for x in pair if x}
+        hits = [by_num[n] for n in sorted(links) if n in by_num]
+        how = "GitHub link" if hits else ""
+        if links - set(by_num):
+            t["missing_links"] = sorted(links - set(by_num))
+        if not hits:
+            hits = [i for i in items if t["nos"] & (i["xno"] | i["tnums"])]
+            how = "talep no" if hits else ""
         if not hits:
             A = toks(t["title"])
             for i in items:
@@ -210,6 +219,9 @@ def match(plan: list[dict], items: list[dict], overrides: dict, all_nos: set[str
                 ov = overrides[key]
         if ov is not None:
             hits = [by_num[str(x).lstrip("#")] for x in ov if str(x).lstrip("#") in by_num]
+            miss = [str(x).lstrip("#") for x in ov if str(x).lstrip("#") not in by_num]
+            if miss:
+                t["missing_links"] = sorted(set(t.get("missing_links", [])) | set(miss))
             how = "elle" if hits else "elle (eşleşme yok)"
         t["items"], t["how"] = hits, how
         t["manual"] = ov is not None
@@ -646,7 +658,7 @@ def build(a) -> None:
                     f"{', '.join('#' + n for n in gh_excluded) or '—'}).",
                     f"Son {len(last)} sprint = {esc(', '.join(last))} (GitHub: {esc(', '.join(re.sub(r' - .*', '', gh_name.get(l, '?')) for l in last))})."]),
         ("Talep ↔ GitHub eşleşmesi", [
-            "Önce 4Me / Xurrent Talep No (GitHub'daki Xurrent alanı veya başlıktaki numara), yoksa başlık benzerliği; "
+            "Önce talep listesindeki Github Link, sonra 4Me / Xurrent Talep No (GitHub'daki Xurrent alanı veya başlıktaki numara), yoksa başlık benzerliği; "
             "gerekirse elle eşleştirme dosyası.",
             f"Eşleşen talep: {sum(1 for t in plan if t['items'])} / {n_plan} "
             f"(no: {sum(1 for t in plan if t['how'] == 'talep no')}, başlık: {sum(1 for t in plan if t['how'] == 'başlık')}, "
@@ -671,8 +683,13 @@ def build(a) -> None:
     ]
     if unmatched_scope:
         cards.append(("GitHub'da işi bulunamayan talepler (son sprintler)",
-                      [f"{esc(t['sprint'])} · {esc(t['title'])} ({esc(t['state'])})" for t in unmatched_scope[:14]]
-                      + ([f"… ve {len(unmatched_scope) - 14} talep daha"] if len(unmatched_scope) > 14 else [])))
+                      [f"{esc(t['sprint'])} · {esc(t['title'])} ({esc(t['state'])})" for t in unmatched_scope[:10]]
+                      + ([f"… ve {len(unmatched_scope) - 10} talep daha"] if len(unmatched_scope) > 10 else [])))
+    missing = [t for t in plan + carry if t.get("missing_links")]
+    if missing:
+        cards.append(("Export'ta bulunamayan GitHub işleri",
+                      [f"{esc(t['title'])}: " + ", ".join("#" + x for x in t["missing_links"]) for t in missing]
+                      + ["Bu işler GitHub export'unda yok (filtre / farklı pano); durumları hesaba katılamadı."]))
     assumptions = "".join(
         f'<div class="acard"><div class="atitle">{t}</div><ul>{"".join(f"<li>{b}</li>" for b in bl)}</ul></div>'
         for t, bl in cards)
@@ -758,6 +775,7 @@ def main() -> None:
     ap.add_argument("--col-no", default="4Me Talep No")
     ap.add_argument("--col-no-extra", action="append",
                     help="Eşleşmede kullanılacak ek numara sütunu (ör. İhale sayfasında 'İş Birimi Talebi')")
+    ap.add_argument("--col-github", default="Github Link", help="Talep listesindeki GitHub link/numara kolonu")
     ap.add_argument("--col-scope", default="Kapsamda mı?",
                     help="Varsa 'Hayır' olan talepler çeyrek planı dışında sayılır")
     ap.add_argument("--col-later", default="Sonradan Gelen")

@@ -556,8 +556,10 @@
       "sprint": "Q4/3",
       "durum": "Sprinte Alındı",
       "talep": "BNext Servis - Fiyat alan müşterilere Servis'te ücretsiz check up kurgusu",
-      "eslesme": "",
-      "github": []
+      "eslesme": "elle",
+      "github": [
+        "#355 Done · 82595318 - BNext | Servis Anasayfa – Check-up ve Mobil Uygulama/QR Kart Blokları Frontend Geliştirmesi"
+      ]
     },
     {
       "anahtar": "83093115",

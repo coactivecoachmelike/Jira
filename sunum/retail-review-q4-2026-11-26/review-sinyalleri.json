@@ -7,12 +7,12 @@
   "simdiki_sprint": "Q4/4",
   "planlanan_talep": 235,
   "iptal": 4,
-  "tamamlanan_talep": 79,
+  "tamamlanan_talep": 80,
   "tamamlanma_pct": 34,
   "sureye_gore_beklenen": 127.1,
-  "bu_hizla_ceyrek_sonu": 146.1,
-  "sprint_basina_tamamlanan": 20.9,
-  "kalan_icin_sprint_basina_gereken": 48.5,
+  "bu_hizla_ceyrek_sonu": 147.9,
+  "sprint_basina_tamamlanan": 21.1,
+  "kalan_icin_sprint_basina_gereken": 48.2,
   "sprint_bazinda": [
     {
       "label": "Q4/1",
@@ -31,7 +31,7 @@
     {
       "label": "Q4/3",
       "c": 26,
-      "cd": 13,
+      "cd": 14,
       "k": 4,
       "kd": 1
     },
@@ -72,10 +72,10 @@
     }
   ],
   "durum_dagilimi": {
-    "Tamamlandı": 79,
+    "Tamamlandı": 80,
     "Planlama / netleştirme": 78,
     "Geliştirme / test sürüyor": 19,
-    "Sprint'e alındı (GitHub'da iş yok)": 12,
+    "Sprint'e alındı (GitHub'da iş yok)": 11,
     "Hold / backlog": 27,
     "Tasarım bekleniyor": 11,
     "Durum girilmemiş": 9
@@ -317,13 +317,13 @@
   },
   "son_sprint_kapsami": 74,
   "canlida": 30,
-  "canliya_hazir": 5,
-  "devam_eden": 39,
+  "canliya_hazir": 6,
+  "devam_eden": 38,
   "devam_eden_statu": {
     "Sprint Planlama": 4,
     "Talep Netleştirme": 7,
     "UAT": 3,
-    "Sprinte Alındı": 7,
+    "Sprinte Alındı": 6,
     "Hold": 5,
     "In Progress": 2,
     "Test": 8,
@@ -353,7 +353,6 @@
     "Q4/3 BNext | Konsinye Olarak Yetkili Olmayan Bayilere Verilen Araçların İlana Alınması (Hold)",
     "Q4/3 Araç Detay Sayfası Değişiklik Talebi (Hold)",
     "Q4/3 Badge Yönetimin Oluşturulması (Hold)",
-    "Q4/3 BNext Servis - Fiyat alan müşterilere Servis'te ücretsiz check up kurgusu (Sprinte Alındı)",
     "Q4/3 2. El Satış Müşterilerine Özel İlk Bakım Hediye Kurgusu (Sprinte Alındı)",
     "Q4/3 Borusan Next - İlan Ekspertiz Girişi (Tamamlandı)",
     "Q4/3 BNext | App Icon PNG Renk Profili Düzeltmesi (Tamamlandı)",
