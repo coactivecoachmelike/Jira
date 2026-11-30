@@ -1,0 +1,194 @@
+{
+  "ceyrek": "Q4",
+  "bugun": "2026-11-30",
+  "gecen_gun": 57,
+  "toplam_gun": 98,
+  "gecen_sure_pct": 58,
+  "simdiki_sprint": "Q4/5",
+  "planlanan_talep": 104,
+  "iptal": 2,
+  "tamamlanan_talep": 41,
+  "tamamlanma_pct": 39,
+  "sureye_gore_beklenen": 60.5,
+  "bu_hizla_ceyrek_sonu": 70.5,
+  "sprint_basina_tamamlanan": 10.1,
+  "kalan_icin_sprint_basina_gereken": 21.5,
+  "sprint_bazinda": [
+    {
+      "label": "Q4/1",
+      "c": 11,
+      "cd": 11,
+      "k": 0,
+      "kd": 0
+    },
+    {
+      "label": "Q4/2",
+      "c": 5,
+      "cd": 5,
+      "k": 0,
+      "kd": 0
+    },
+    {
+      "label": "Q4/3",
+      "c": 14,
+      "cd": 14,
+      "k": 0,
+      "kd": 0
+    },
+    {
+      "label": "Q4/4",
+      "c": 23,
+      "cd": 11,
+      "k": 0,
+      "kd": 0
+    },
+    {
+      "label": "Q4/5 (şimdiki)",
+      "c": 32,
+      "cd": 0,
+      "k": 1,
+      "kd": 0
+    },
+    {
+      "label": "Q4/6 (ileri)",
+      "c": 1,
+      "cd": 0,
+      "k": 0,
+      "kd": 0
+    },
+    {
+      "label": "Q4/7 (ileri)",
+      "c": 0,
+      "cd": 0,
+      "k": 0,
+      "kd": 0
+    },
+    {
+      "label": "Sprint atanmamış",
+      "c": 18,
+      "cd": 0,
+      "k": 0,
+      "kd": 0
+    }
+  ],
+  "durum_dagilimi": {
+    "Geliştirme / test sürüyor": 12,
+    "Tamamlandı": 41,
+    "Planlama / netleştirme": 27,
+    "Hold / backlog": 20,
+    "Sprint'e alındı (GitHub'da iş yok)": 2,
+    "Durum girilmemiş": 2
+  },
+  "sonradan_gelen": [
+    {
+      "talep": "Teklif ekranında ekspertiz bilgilerinin gösterimi Hk.",
+      "durum": "Released",
+      "sprint": "Q4/4"
+    },
+    {
+      "talep": "Alıcı tarafından sigorta kesilmesi hk",
+      "durum": "Talep Netleştirme",
+      "sprint": "Q4/5"
+    },
+    {
+      "talep": "Sütün güncellemesi hk.",
+      "durum": "Sprinte Alındı",
+      "sprint": "Q4/4"
+    },
+    {
+      "talep": "İhale Yeni Üye Onboarding Talebi",
+      "durum": "Talep Netleştirme",
+      "sprint": "Q4/6"
+    },
+    {
+      "talep": "Araç Filtrelemede Komisyonsuz ve Satılan Araçların Gösterimi",
+      "durum": "—",
+      "sprint": "Q4/5"
+    },
+    {
+      "talep": "Ön Yüzde İhale Sıralaması Yapılabilmesi",
+      "durum": "Sprint Backlog",
+      "sprint": "Q4/5"
+    },
+    {
+      "talep": "Şikayet Kayıtlarının Neden Seçilerek Silinmesi ve Loglanması",
+      "durum": "Sprint Backlog",
+      "sprint": "Q4/5"
+    },
+    {
+      "talep": "Test ve canlı uygulamanın aynı cihazda yan yana kurulabilmesi",
+      "durum": "Sprint Backlog",
+      "sprint": "Q4/5"
+    },
+    {
+      "talep": "Kolay Al Araçlar için Araç Listesinde Fiyat Gösterimi",
+      "durum": "Sprint Planlama",
+      "sprint": "Q4/5"
+    },
+    {
+      "talep": "İhale - Şirket Aracını Sat Talebi Geldi mail otomasyonunaUTM bilgisi basılması",
+      "durum": "Sprint Planlama",
+      "sprint": "Q4/5"
+    },
+    {
+      "talep": "Teklif ekranı ekspertiz açıklaması başlığı değişikliği hk.",
+      "durum": "Sprint Planlama",
+      "sprint": "Q4/5"
+    }
+  ],
+  "devreden_talep": 1,
+  "devreden_tamamlanan": 0,
+  "devreden_son_sprintlerde": [],
+  "son_sprintler": [
+    "Q4/3",
+    "Q4/4"
+  ],
+  "son_sprint_isleri": 72,
+  "plan_disi_is": 16,
+  "plan_disi_pct": 22,
+  "plan_disi_efor_pct": 15,
+  "plan_disi_kirilim": {
+    "Sprint ortası eklenen": [
+      "#1069 Banner'ların responsive olmaması",
+      "#449 84478703 - İhale ekranları renk değişimi",
+      "#958 BNI Performans İyileştirme"
+    ],
+    "Listede karşılığı yok": [
+      "#937 Mobil App Aktarımı",
+      "#936 Renk Değişimi Test",
+      "#992 Teslimat Mail Gönderiminin Jarviste Gösterimi ve BNI'da Teslimat Ekranı Servisine Eklenmesi",
+      "#823 Renk Değişimi Test Dönüşleri",
+      "#579 Renk Değişimi - Baicom renk değişimi",
+      "#991 BNI.com Metotlarına Cache Desteği Eklenmesi",
+      "#827 Mobil App Aktarımları",
+      "#681 Potansiyel Müşterinin Müşteriye Çevrilirken İhale Müşteri Kontrolünün Yapılması"
+    ],
+    "Bug düzeltmesi": [
+      "#970 [BUG]: Satış İptali Gerçekleştirilen Kayıtların Devir Durumlarının Aynı Şekilde Kalması",
+      "#841 [BUG]: Sipariş Listesinde Evrak durumu Gösterimi Hk.",
+      "#1068 [BUG]: Fiyata Göre Sıralama",
+      "#855 [BUG]: İhalede Bayrak Kodu Hatasının Alınması Hk.",
+      "#557 [BUG]: Evrak Listesi Alanının İncelenmesi"
+    ]
+  },
+  "son_sprint_kapsami": 37,
+  "canlida": 24,
+  "canliya_hazir": 1,
+  "devam_eden": 12,
+  "devam_eden_statu": {
+    "In Progress": 3,
+    "Review": 1,
+    "Test": 5,
+    "Todo": 2,
+    "Sprinte Alındı": 1
+  },
+  "talep_tipi": {
+    "Proje": 2,
+    "Mini Proje": 3,
+    "Geliştirme": 87,
+    "SEO": 12
+  },
+  "eslesmeyen_son_sprint_talepleri": [
+    "Q4/4 Sütün güncellemesi hk. (Sprinte Alındı)"
+  ]
+}

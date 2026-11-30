@@ -2,9 +2,9 @@
   "subtitle": "Retail · Q4 2026 · 26.11.2026 itibarıyla",
   "cards": [
     {"tone": "risk", "title": "Plana göre geride",
-     "text": "Çeyreğin <b>%54'ü</b> geçti, Q4 taleplerinin <b>%34'ü</b> tamamlandı. Süreye göre ~127 talep bitmiş olmalıydı; 80 talep bitti. Bu hızla çeyrek sonunda ~148 talep (%63) tamamlanır."},
-    {"tone": "risk", "title": "Kalan iş için hız yetmiyor",
-     "text": "Şimdiye kadar sprint başına <b>~21 talep</b> tamamlanıyor; kalan 155 talep için sprint başına <b>~48</b> gerekiyor. Q4/5 ve Q4/6'ya 77 talep, sprint'i belirsiz 45 talep var.",
+     "text": "Çeyreğin <b>%54'ü</b> geçti, Q4 taleplerinin <b>%34'ü</b> tamamlandı. Süreye göre ~127 talep bitmiş olmalıydı; 80 talep bitti."},
+    {"tone": "risk", "title": "Kalan iş çeyreğin sonuna yığılıyor",
+     "text": "Kalan <b>155 talebin</b> 77'si Q4/5 ve Q4/6'ya yazılmış, 45 talebin sprint'i belirsiz.",
      "bullets": ["Q4'te bitmesi şart olan talepleri birlikte seçelim; kalanları Q1'e planlayalım"]},
     {"tone": "risk", "title": "Listenin yarısı geliştirmeye hazır değil",
      "text": "<b>125 talep</b> (%53) planlama / netleştirme, tasarım bekleniyor, hold / backlog aşamasında ya da durumu girilmemiş.",

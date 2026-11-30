@@ -1,0 +1,25 @@
+{
+  "subtitle": "Auction · Q4 2026 · 30.11.2026 itibarıyla",
+  "cards": [
+    {"tone": "good", "title": "Sprint'e alınan işler bitiyor",
+     "text": "Q4/1–Q4/3'e planlanan <b>30 talebin 30'u</b> tamamlandı. Q4/3–Q4/4 kapsamındaki 37 talepten <b>24'ü canlıda</b>, 1'i canlıya hazır."},
+    {"tone": "risk", "title": "Çeyrek toplamında geride",
+     "text": "Çeyreğin <b>%58'i</b> geçti, Q4 taleplerinin <b>%39'u</b> tamamlandı. Süreye göre ~61 talep bitmiş olmalıydı; 41 talep bitti."},
+    {"tone": "risk", "title": "Kalan iş çeyreğin sonuna yığılıyor",
+     "text": "Q4/5'e <b>32 talep</b> yazılmış ve 18 talebin sprint'i yok. Q4/4'te 23 talepten 11'i tamamlandı; 12'si devam ediyor (5'i Test'te).",
+     "bullets": ["Q4/5'e yazılan talepler arasından Q4'te mutlaka bitmesi gerekenleri seçmek"]},
+    {"tone": "risk", "title": "47 talep geliştirmeye hazır değil",
+     "text": "27 talep planlama / netleştirme, 20 talep hold / backlog aşamasında.",
+     "bullets": ["Netleştirme bekleyen talepler için iş biriminden tarih almak"]},
+    {"tone": "risk", "title": "Plan dışı iş ve yeni talepler",
+     "text": "Son 2 sprintteki 72 GitHub işinin <b>16'sı (%22)</b> Q4 listesinde yok (5 bug, test dönüşleri, mobil app aktarımı). 12 Kasım'dan bu yana <b>11 yeni talep</b> eklendi; çoğu Q4/5'e yazıldı."},
+    {"tone": "data", "title": "Veri kalitesi",
+     "bullets": ["\"Kapsamda mı?\" = Hayır olan talepler çeyrek planından çıkarıldı", "2 Q4 talebinde durum girilmemiş", "\"Sütün güncellemesi hk.\" talebinin GitHub'da işi bulunamadı"]}
+  ],
+  "questions": [
+    "Q4/5'e yazılan 32 talepten hangileri Q4'te mutlaka canlıda olmalı?",
+    "Netleştirme bekleyen 27 talep için iş biriminden ne zaman dönüş alabiliriz?",
+    "One Click Auction ne zaman canlıya çıkacak?",
+    "Plan dışı işler (bug, test dönüşleri) için kapasitenin ne kadarını ayıralım?"
+  ]
+}

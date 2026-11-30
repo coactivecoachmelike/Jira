@@ -283,12 +283,12 @@ node $S/export_png.mjs $D/retail-review.html $D/retail-review
 ```
 (Excel'i okumak için `openpyxl` gerekir.) İş birimi için **sade** tutulur. Slaytlar:
 1. **Q4 Talep Planı - Neredeyiz?** (Quarter = Q4, iptal hariç): planlanan / tamamlanan / kalan +
-   tamamlanma %; zamana göre hız (geçen süre % vs tamamlanan %, süreye göre beklenen, sprint başına
-   hız, kalan için gereken hız, bu hızla çeyrek sonu); talep durumu dağılımı; sprint bazında
+   tamamlanma %; zamana göre hız (geçen süre % vs tamamlanan %, süreye göre beklenen → geride/ileride;
+   **sprint başına hız, kalan için gereken hız ve "bu hızla çeyrek sonu" yazılmaz**); talep durumu dağılımı; sprint bazında
    planlanan / tamamlanan (Q4 talebi + devreden); **sonradan gelen talepler** (yalnız liste).
    Plan dışı GitHub işleri, devreden talep cümlesi ve içgörüler bu slaytta **yer almaz**.
 2. **Q4 İçgörüleri** (ayrı slayt; `--insights` → `{"subtitle", "cards": [{"tone","title","text","bullets"}],
-   "questions": [...]}`): geride/ileride, gereken hız, hazır olmayan talep yükü, listenin büyümesi,
+   "questions": [...]}`): geride/ileride (sprint başına hız / gereken hız / çeyrek sonu tahmini **olmadan**), hazır olmayan talep yükü, listenin büyümesi,
    plan dışı iş payı, teslimat (iyi giden), veri kalitesi; sayılar sinyallerden.
 3. **Son N sprint - Canlıya çıkanlar ve hazır olanlar** (talep adları ürün listesindeki gibi).
 4. **Son N sprint - Devam eden işler** kanbanı: Başlanmadı · Geliştirmede · Test · UAT · Bekliyor.
@@ -304,6 +304,8 @@ takımlar; aynı `build_review.py` kullanılır, takıma göre yalnız sayfa/kol
   olmayan GitHub numaraları varsayımlar slaytında listelenir.
 - Sonradan gelen: kullanıcı aksini söylemedikçe `--previous-plan` (en eski kayıtlı liste, ör. 12.11) +
   `--later-from-diff-only`; listelerdeki "Sonradan Gelen" kolonlarına güvenilmez.
+- "Son N sprint" GitHub export'unda işi olan en son sprintte biter (yeni başlamış, panoya henüz
+  alınmamış sprint dahil edilmez).
 - Girdiler kalıcı saklanır: talep listeleri `girdi/product-listesi/`, GitHub export'ları
   `girdi/github/<takım>_<yyyy-mm-dd>.tsv` (sunumu sonradan yeniden üretebilmek için).
 

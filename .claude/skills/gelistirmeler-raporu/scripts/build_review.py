@@ -425,7 +425,11 @@ def build(a) -> None:
     cur_k = min(max((today - qs).days // a.sprint_days + 1, 1), a.quarter_sprints)
     qn = re.sub(r"\D", "", q)
     labels = [f"Q{qn}/{k}" for k in range(1, a.quarter_sprints + 1)]
-    last = labels[max(cur_k - a.last_sprints, 0):cur_k]
+    # "Son N sprint": GitHub export'unda işi olan en son sprintte biter (yeni başlamış, henüz
+    # panoya alınmamış sprint kapsam dışı kalır)
+    gh_k = [int(v.split("/")[1]) for v in {i["q"] for i in items} if v.startswith(f"Q{qn}/")]
+    last_k = min(cur_k, max(gh_k)) if gh_k else cur_k
+    last = labels[max(last_k - a.last_sprints, 0):last_k]
     gh_name = {v: k for k, v in qmap.items()}
 
     n_plan, n_done = len(plan), sum(t["done"] for t in plan)
@@ -532,7 +536,7 @@ def build(a) -> None:
     # ---------------------------------------------------------------- slaytlar
     team = a.team or ""
     sub = " · ".join(x for x in [team, f"{q} 2026" if not a.year else f"{q} {a.year}",
-                                 f"{labels[cur_k - 1]} sonu", today.strftime("%d.%m.%Y")] if x)
+                                 f"{labels[cur_k - 1]} sprinti", today.strftime("%d.%m.%Y")] if x)
     pc = pct(n_done, n_plan)
     comp = f"""
 <div class="comp story">
@@ -559,9 +563,6 @@ def build(a) -> None:
 <div class="pace">
   <div>Süreye göre beklenen: <b>~{expected:.0f}</b> talep · gerçekleşen <b>{n_done}</b> → {verdict}
     ({"+" if diff >= 0 else "−"}{abs(diff):.0f} talep)</div>
-  <div>Şu ana kadar sprint başına <b>{tr1(done_per_sprint)}</b> talep; kalan {n_plan - n_done} talep için
-    sprint başına <b>{tr1(need_per_sprint)}</b> gerekiyor. Bu hızla çeyrek sonunda <b>~{projection:.0f}</b>
-    talep (%{pct(projection, n_plan):.0f}).</div>
 </div>"""
     later_sorted = sorted(later, key=lambda t: (t["sprint"] or "Q9", tr_lower(t["title"])))
     later_list = "".join(f'<li><span class="dot" style="--c:{hexof(t["status"]) if t["source"] == "github" else GROUP_COLORS.get(t["group"])}"></span>'
@@ -671,8 +672,7 @@ def build(a) -> None:
             "GitHub export'unda yalnız son sprintler olduğundan önceki sprintlerin talepleri çoğunlukla listedeki duruma göre sayılır."]),
         ("Hız", [f"Geçen süre = çeyrek başından ({qs.strftime('%d.%m.%Y')}) bugüne takvim günü ÷ "
                  f"çeyreğin toplam takvim günü ({total_days}).",
-                 "Süreye göre beklenen = planlanan talep × geçen süre oranı (talepler çeyreğe eşit dağılsaydı).",
-                 "Bu hızla çeyrek sonu = tamamlanan ÷ geçen süre oranı."]),
+                 "Süreye göre beklenen = planlanan talep × geçen süre oranı (talepler çeyreğe eşit dağılsaydı)."]),
         ("Devreden talepler", [
             f"Quarter'ı {esc(q)} olmayan ama Sprint kolonu {esc(q)}/x olan talepler devreden sayılır ({len(carry)} talep): "
             f"{esc(q)} tamamlanma oranına girmez, son sprint slaytlarında ve sprint tablosunda ayrı gösterilir."]),
