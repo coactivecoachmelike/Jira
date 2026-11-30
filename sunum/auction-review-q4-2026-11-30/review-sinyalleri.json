@@ -7,12 +7,12 @@
   "simdiki_sprint": "Q4/5",
   "planlanan_talep": 104,
   "iptal": 2,
-  "tamamlanan_talep": 41,
-  "tamamlanma_pct": 39,
+  "tamamlanan_talep": 42,
+  "tamamlanma_pct": 40,
   "sureye_gore_beklenen": 60.5,
-  "bu_hizla_ceyrek_sonu": 70.5,
-  "sprint_basina_tamamlanan": 10.1,
-  "kalan_icin_sprint_basina_gereken": 21.5,
+  "bu_hizla_ceyrek_sonu": 72.2,
+  "sprint_basina_tamamlanan": 10.3,
+  "kalan_icin_sprint_basina_gereken": 21.2,
   "sprint_bazinda": [
     {
       "label": "Q4/1",
@@ -38,7 +38,7 @@
     {
       "label": "Q4/4",
       "c": 23,
-      "cd": 11,
+      "cd": 12,
       "k": 0,
       "kd": 0
     },
@@ -72,8 +72,8 @@
     }
   ],
   "durum_dagilimi": {
-    "Geliştirme / test sürüyor": 12,
-    "Tamamlandı": 41,
+    "Tamamlandı": 42,
+    "Geliştirme / test sürüyor": 11,
     "Planlama / netleştirme": 27,
     "Hold / backlog": 20,
     "Sprint'e alındı (GitHub'da iş yok)": 2,
@@ -144,24 +144,15 @@
     "Q4/4"
   ],
   "son_sprint_isleri": 72,
-  "plan_disi_is": 16,
-  "plan_disi_pct": 22,
-  "plan_disi_efor_pct": 15,
+  "plan_disi_is": 17,
+  "plan_disi_pct": 24,
+  "plan_disi_efor_pct": 16,
   "plan_disi_kirilim": {
     "Sprint ortası eklenen": [
       "#1069 Banner'ların responsive olmaması",
       "#449 84478703 - İhale ekranları renk değişimi",
-      "#958 BNI Performans İyileştirme"
-    ],
-    "Listede karşılığı yok": [
-      "#937 Mobil App Aktarımı",
-      "#936 Renk Değişimi Test",
-      "#992 Teslimat Mail Gönderiminin Jarviste Gösterimi ve BNI'da Teslimat Ekranı Servisine Eklenmesi",
-      "#823 Renk Değişimi Test Dönüşleri",
-      "#579 Renk Değişimi - Baicom renk değişimi",
-      "#991 BNI.com Metotlarına Cache Desteği Eklenmesi",
-      "#827 Mobil App Aktarımları",
-      "#681 Potansiyel Müşterinin Müşteriye Çevrilirken İhale Müşteri Kontrolünün Yapılması"
+      "#958 BNI Performans İyileştirme",
+      "#857 84897889 - İhaledeki Araç Detay Görsel Servislerinin İçerisinde Ekspertiz Fotoğraflarının Gösterimi"
     ],
     "Bug düzeltmesi": [
       "#970 [BUG]: Satış İptali Gerçekleştirilen Kayıtların Devir Durumlarının Aynı Şekilde Kalması",
@@ -169,17 +160,27 @@
       "#1068 [BUG]: Fiyata Göre Sıralama",
       "#855 [BUG]: İhalede Bayrak Kodu Hatasının Alınması Hk.",
       "#557 [BUG]: Evrak Listesi Alanının İncelenmesi"
+    ],
+    "Listede karşılığı yok": [
+      "#992 Teslimat Mail Gönderiminin Jarviste Gösterimi ve BNI'da Teslimat Ekranı Servisine Eklenmesi",
+      "#937 Mobil App Aktarımı",
+      "#936 Renk Değişimi Test",
+      "#823 Renk Değişimi Test Dönüşleri",
+      "#579 Renk Değişimi - Baicom renk değişimi",
+      "#991 BNI.com Metotlarına Cache Desteği Eklenmesi",
+      "#827 Mobil App Aktarımları",
+      "#681 Potansiyel Müşterinin Müşteriye Çevrilirken İhale Müşteri Kontrolünün Yapılması"
     ]
   },
-  "son_sprint_kapsami": 37,
+  "son_sprint_kapsami": 38,
   "canlida": 24,
-  "canliya_hazir": 1,
-  "devam_eden": 12,
+  "canliya_hazir": 3,
+  "devam_eden": 11,
   "devam_eden_statu": {
-    "In Progress": 3,
     "Review": 1,
-    "Test": 5,
+    "Test": 6,
     "Todo": 2,
+    "In Progress": 1,
     "Sprinte Alındı": 1
   },
   "talep_tipi": {

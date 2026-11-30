@@ -7,7 +7,7 @@
       "talep": "One Click Auction",
       "eslesme": "başlık",
       "github": [
-        "#938 In Progress · One Click Auction Test dönüşleri",
+        "#938 Done · One Click Auction Test dönüşleri",
         "#283 Done · One Click Auction - Araçların İhaleye Eklenmesi",
         "#289 Done · One Click Auction - İhaleye Eklenen ve Hiç Eklenmeyen Araçların Sistemden Çıkartılması",
         "#287 Done · One Click Auction - Araç Satıldı Bilgisi",
@@ -109,8 +109,8 @@
       "talep": "Devir kartı ekranında tedariçi noter alanının güncellenmesi",
       "eslesme": "talep no",
       "github": [
-        "#382 Released · 81574867 - Devir Kartı Ekranında Tedarikçi Noter Alanının Güncellenmesi FE",
-        "#153 Released · 81574867 - Devir Kartı Ekranında Tedarikçi Noter Alanının Güncellenmesi BE"
+        "#382 Done · 81574867 - Devir Kartı Ekranında Tedarikçi Noter Alanının Güncellenmesi FE",
+        "#153 Done · 81574867 - Devir Kartı Ekranında Tedarikçi Noter Alanının Güncellenmesi BE"
       ]
     },
     {
@@ -390,7 +390,6 @@
       "eslesme": "talep no",
       "github": [
         "#645 Released · 84897889 - Araç Görsel İndirme ve Stoklar Arası Görsel Transferi Hk. FE",
-        "#857 Released · 84897889 - İhaledeki Araç Detay Görsel Servislerinin İçerisinde Ekspertiz Fotoğraflarının Gösterimi",
         "#825 Released · 84897889 - Araç Görsel İndirme ve Stoklar Arası Görsel Transferi Hk. BE",
         "#833 Released · 84897889 - Araç Fotoğrafları Arasındaki Aktarımların Akışının Düzenlenmesi"
       ]
@@ -484,7 +483,7 @@
       "talep": "Toplu PDF Oluşturmada Dosya Boyutu Küçültülmesi",
       "eslesme": "talep no",
       "github": [
-        "#793 In Progress · 84485804 - Toplu PDF Oluşturmada Dosya Boyutu Küçültülmesi"
+        "#793 Test · 84485804 - Toplu PDF Oluşturmada Dosya Boyutu Küçültülmesi"
       ]
     },
     {
@@ -548,16 +547,17 @@
   ],
   "eslesmeyen_github_isleri": [
     "#1069 [Q4/4] Todo · Banner'ların responsive olmaması",
-    "#937 [Q4/4] In Progress · Mobil App Aktarımı",
     "#970 [Q4/4] Test · [BUG]: Satış İptali Gerçekleştirilen Kayıtların Devir Durumlarının Aynı Şekilde Kalması",
     "#841 [Q4/4] Test · [BUG]: Sipariş Listesinde Evrak durumu Gösterimi Hk.",
-    "#936 [Q4/4] Test · Renk Değişimi Test",
     "#992 [Q4/4] Test · Teslimat Mail Gönderiminin Jarviste Gösterimi ve BNI'da Teslimat Ekranı Servisine Eklenmesi",
     "#1068 [Q4/4] Test · [BUG]: Fiyata Göre Sıralama",
+    "#937 [Q4/4] Done · Mobil App Aktarımı",
+    "#936 [Q4/4] Done · Renk Değişimi Test",
     "#823 [Q4/3] Done · Renk Değişimi Test Dönüşleri",
     "#449 [Q4/3] Done · 84478703 - İhale ekranları renk değişimi",
     "#579 [Q4/3] Done · Renk Değişimi - Baicom renk değişimi",
     "#958 [Q4/4] Released · BNI Performans İyileştirme",
+    "#857 [Q4/3] Released · 84897889 - İhaledeki Araç Detay Görsel Servislerinin İçerisinde Ekspertiz Fotoğraflarının Gösterimi",
     "#991 [Q4/4] Released · BNI.com Metotlarına Cache Desteği Eklenmesi",
     "#827 [Q4/3] Released · Mobil App Aktarımları",
     "#855 [Q4/4] Released · [BUG]: İhalede Bayrak Kodu Hatasının Alınması Hk.",

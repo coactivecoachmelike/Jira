@@ -430,8 +430,8 @@ def build(a) -> None:
         # numarası olmayan işler de talepte kalır; başka numara taşıyanlar numaraya göre ayrılır.
         keep, other = [], collections.OrderedDict()
         for i in t["items"]:
-            ids = i["xno"] | i["tnums"]
-            if not i["xno"] or (ids & t["nos"]):
+            # Xurrent alanı doluysa yalnız o belirleyicidir (başlıktaki numara dikkate alınmaz)
+            if not i["xno"] or (i["xno"] & t["nos"]):
                 keep.append(i)
             else:
                 other.setdefault(min(i["xno"]), []).append(i)
