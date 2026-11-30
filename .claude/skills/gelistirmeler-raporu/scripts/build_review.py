@@ -593,7 +593,7 @@ def build(a) -> None:
     <div class="panel"><div class="ptitle">Planlanan talepler</div><div class="comps r one">{comp}</div>
       <div class="pfoot">Talep listesi ({esc(a.sheet)}), Quarter = {esc(q)} · iptal edilen {len(cancelled)} talep{scope_note} hariç</div></div>
     <div class="panel"><div class="ptitle">Zamana göre hızımız</div>{pace}
-      <div class="pfoot">Çeyrek {qs.strftime("%d.%m.%Y")} başlangıçlı {a.quarter_sprints} sprint × {a.sprint_days} gün</div></div>
+      <div class="pfoot">Çeyrek {qs.strftime("%d.%m.%Y")} başlangıçlı {a.quarter_sprints} sprint</div></div>
     <div class="panel"><div class="ptitle">Talep durumu</div>{status_table}
       <div class="pfoot">Durum: talep listesi ile GitHub'dan hangisi daha ilerideyse o · GitHub'da birden fazla iş varsa en geride olanı</div></div>
     <div class="panel span2"><div class="ptitle">Sprint bazında planlanan vs tamamlanan</div>
@@ -670,7 +670,7 @@ def build(a) -> None:
             "Canlıya çıkan: işlerin hepsi Released (ya da listede Tamamlandı). Canlıya hazır: hepsi bitmiş, en az biri Done.",
             "GitHub export'unda yalnız son sprintler olduğundan önceki sprintlerin talepleri çoğunlukla listedeki duruma göre sayılır."]),
         ("Hız", [f"Geçen süre = çeyrek başından ({qs.strftime('%d.%m.%Y')}) bugüne takvim günü ÷ "
-                 f"{a.quarter_sprints} × {a.sprint_days} gün.",
+                 f"çeyreğin toplam takvim günü ({total_days}).",
                  "Süreye göre beklenen = planlanan talep × geçen süre oranı (talepler çeyreğe eşit dağılsaydı).",
                  "Bu hızla çeyrek sonu = tamamlanan ÷ geçen süre oranı."]),
         ("Devreden talepler", [
