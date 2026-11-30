@@ -294,6 +294,19 @@ node $S/export_png.mjs $D/retail-review.html $D/retail-review
 4. **Son N sprint - Devam eden işler** kanbanı: Başlanmadı · Geliştirmede · Test · UAT · Bekliyor.
 5. **Hesaplama varsayımları**.
 
+**Tüm takımlar için geçerli kurallar** (Retail "Bnext + BO", Auction "İhale" ve sonradan eklenecek
+takımlar; aynı `build_review.py` kullanılır, takıma göre yalnız sayfa/kolon parametreleri değişir):
+- Q4 Talep Planı slaytı sade: plan dışı işler, devreden cümlesi ve içgörüler bu slaytta yok; içgörüler ayrı slayt.
+- Metinlerde sprint uzunluğu **gün olarak yazılmaz** ("× 14 gün" yok; iş birimi sprinti 10 iş günü
+  bilir). Geçen süre "çeyreğin toplam takvim günü"ne oranlanır.
+- Talep adı ürün listesindeki gibi; durum = liste ile GitHub'dan **daha ileri** olanı.
+- Eşleşme önce listedeki **Github Link** kolonu, sonra talep no / başlık / elle eşleştirme; export'ta
+  olmayan GitHub numaraları varsayımlar slaytında listelenir.
+- Sonradan gelen: kullanıcı aksini söylemedikçe `--previous-plan` (en eski kayıtlı liste, ör. 12.11) +
+  `--later-from-diff-only`; listelerdeki "Sonradan Gelen" kolonlarına güvenilmez.
+- Girdiler kalıcı saklanır: talep listeleri `girdi/product-listesi/`, GitHub export'ları
+  `girdi/github/<takım>_<yyyy-mm-dd>.tsv` (sunumu sonradan yeniden üretebilmek için).
+
 **Auction (İhale) için:** aynı Excel'in **"İhale"** sayfası farklı kolonlar kullanır:
 `--sheet "İhale" --col-state "Durum" --col-no-extra "İş Birimi Talebi" --team Auction`. Sprint
 kolonu "Q4-3 2026" biçimindedir (otomatik çevrilir), "Cancel" iptal sayılır, **"Kapsamda mı?" =
