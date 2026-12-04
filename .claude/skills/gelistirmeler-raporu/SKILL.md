@@ -1,6 +1,6 @@
 ---
 name: gelistirmeler-raporu
-description: GitHub Projects (v2) TSV/CSV dışa aktarımından veya API'den "Geliştirmeler" raporu ve 6 slaytlık sprint sunumu (kanban, Metriklerimiz, canlıya hazır işler, hesaplama varsayımları) üretir; çok sprintlik veride sprint karşılaştırma slaytı ekler; çeyreklik talep listesi (Excel) + GitHub ile iş birimi Sprint Review sunumu (Q4 talep planı, son 2 sprint canlıya çıkanlar, devam eden işler) üretir. Kullanıcı "geliştirmeler listesi/raporu", "sprint sunumu", "sprint review", "metriklerimiz", "planlanan vs tamamlanan", "canlıya hazır işler" istediğinde veya bir github.com/orgs/<org>/projects/<n> linki verip rapor istediğinde kullan.
+description: GitHub Projects (v2) TSV/CSV dışa aktarımından veya API'den "Geliştirmeler" raporu ve 6 slaytlık sprint sunumu (kanban, Metriklerimiz, canlıya hazır işler, hesaplama varsayımları) üretir; çok sprintlik veride sprint karşılaştırma slaytı ekler; çeyreklik talep listesi (Excel) + GitHub ile iş birimi Sprint Review sunumu (Q4 talep planı, son 2 sprint canlıya çıkanlar, devam eden işler) üretir. Kullanıcı "geliştirmeler listesi/raporu", "sprint sunumu", "sprint review", "metriklerimiz", "planlanan vs tamamlanan", "canlıya hazır işler" istediğinde veya bir GitHub Projects (github.com/orgs/.../projects/...) linki verip rapor istediğinde kullan.
 ---
 
 # Geliştirmeler Raporu
